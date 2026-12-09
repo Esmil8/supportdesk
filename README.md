@@ -15,7 +15,6 @@ Sistema de gestión de tickets de soporte técnico para la asignatura Programaci
 supportdesk-backend/   API REST, Prisma y seed de usuarios demo
 supportdesk-frontend/  Aplicación React
 tests/                 Harness E2E de Selenium
-docs/                  Arquitectura, patrones, sprints y estrategia Git
 docker-compose.yml     PostgreSQL local
 ```
 
@@ -80,14 +79,3 @@ pytest
 - `main`: base estable del proyecto.
 - `feature/hu-NN-descripcion`: una rama por historia de usuario.
 - Los commits siguen Conventional Commits en español: `feat`, `fix`, `test`, `docs`, `chore`.
-
-## Documentación
-
-La carpeta `docs/` contiene:
-
-- `01-arquitectura.md`
-- `02-patrones-diseno.md`
-- `03-estilo-codigo.md`
-- `05-testing-e2e-harness.md`
-- `06-estrategia-git.md`
-- `07-ruta-sprints.md`

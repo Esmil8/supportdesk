@@ -1,3 +1,6 @@
+# Documentación local
+/docs/
+
 # Variables de entorno
 .env
 .env.*
