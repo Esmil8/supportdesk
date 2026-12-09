@@ -1,0 +1,35 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+build/
+coverage/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+tests/report.html
+.pytest-report/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generados de la app
+*.log
+
+# Respaldo local de la planificación
+PlanificacionProjectFInalP3_original.pdf
