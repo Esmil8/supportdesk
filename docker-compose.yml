@@ -1,0 +1,21 @@
+services:
+  db:
+    image: mirror.gcr.io/library/postgres:16-alpine
+    container_name: supportdesk-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: supportdesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - supportdesk_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d supportdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  supportdesk_pgdata:
+    name: supportdesk_pgdata
