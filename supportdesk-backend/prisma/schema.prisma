@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  AGENTE
+  SOLICITANTE
+}
+
+enum TicketStatus {
+  ABIERTO
+  EN_PROGRESO
+  RESUELTO
+  CERRADO
+}
+
+enum Priority {
+  BAJA
+  MEDIA
+  ALTA
+}
+
+model User {
+  id             String    @id @default(cuid())
+  name           String
+  email          String    @unique
+  passwordHash   String
+  role           Role      @default(SOLICITANTE)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  ticketsCreated Ticket[]  @relation("TicketRequester")
+  ticketsAssigned Ticket[] @relation("TicketAgent")
+  comments       Comment[]
+}
+
+model Ticket {
+  id          String       @id @default(cuid())
+  title       String
+  description String
+  priority    Priority     @default(MEDIA)
+  status      TicketStatus @default(ABIERTO)
+  requesterId String
+  requester   User         @relation("TicketRequester", fields: [requesterId], references: [id])
+  agentId     String?
+  agent       User?        @relation("TicketAgent", fields: [agentId], references: [id])
+  resolvedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  comments    Comment[]
+
+  @@index([status])
+  @@index([requesterId])
+  @@index([agentId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  text      String
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([ticketId])
+}
