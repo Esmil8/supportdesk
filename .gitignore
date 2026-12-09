@@ -34,5 +34,6 @@ Thumbs.db
 # Generados de la app
 *.log
 
-# Respaldo local de la planificación
-PlanificacionProjectFInalP3_original.pdf
+# Documentos locales
+*.pdf
+*.docx
