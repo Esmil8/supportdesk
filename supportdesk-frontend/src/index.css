@@ -1,0 +1,129 @@
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #222222;
+  background: #f4f4f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: #1f3864;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 16px;
+}
+
+button:hover {
+  background: #2a4a82;
+}
+
+input {
+  border: 1px solid #c9c9d4;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.auth-page h1 {
+  margin: 0;
+  color: #1f3864;
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(31, 56, 100, 0.12);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  color: #1f3864;
+  font-size: 20px;
+}
+
+.card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card button {
+  margin-top: 8px;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.message {
+  margin: 8px 0 0;
+  color: #1b7f3b;
+  font-weight: 600;
+}
+
+.dashboard {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #1f3864;
+  font-size: 24px;
+}
+
+.dashboard-header p {
+  margin: 4px 0 0;
+}
+
+.dashboard h2 {
+  color: #1f3864;
+  margin: 0;
+}
+
+.dashboard .card {
+  max-width: none;
+}
